@@ -1,0 +1,268 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NOTE CARD STYLES — SYSTEM_OS_V5.0
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.note-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 10px);
+  overflow: hidden;
+  animation: fadeIn 0.4s var(--ease-out) both;
+  animation-delay: var(--animation-delay, 0s);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+  position: relative;
+}
+
+/* Glow bar en la parte superior */
+.note-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.note-card:hover {
+  border-color: var(--color-accent-border);
+  box-shadow: 0 4px 32px rgba(0, 255, 65, 0.08), 0 1px 8px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.note-card:hover::before {
+  opacity: 1;
+}
+
+/* ── Summary ──────────────────────────────────────────────────── */
+.note-card-summary {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--color-border-subtle, rgba(255,255,255,0.05));
+  position: relative;
+}
+
+.note-card-summary p {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  font-family: var(--font-mono);
+}
+
+/* ── Section ──────────────────────────────────────────────────── */
+.note-card-section {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--color-border-subtle, rgba(255,255,255,0.04));
+}
+
+.note-card-section:last-child {
+  border-bottom: none;
+}
+
+.note-card-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  background: var(--color-accent-soft, rgba(0, 255, 65, 0.06));
+  padding: 3px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--color-accent-border, rgba(0, 255, 65, 0.15));
+  opacity: 0.85;
+}
+
+/* ── Key Points ───────────────────────────────────────────────── */
+.note-card-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-card-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  font-family: var(--font-mono);
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.note-card-point:hover {
+  background: rgba(0, 255, 65, 0.04);
+  border-color: rgba(0, 255, 65, 0.1);
+}
+
+.note-card-point-marker {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent-soft, rgba(0, 255, 65, 0.1));
+  border-radius: 4px;
+  margin-top: 1px;
+}
+
+.note-card-point-marker::after {
+  content: '›';
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── Details ──────────────────────────────────────────────────── */
+.note-card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.note-card-detail {
+  border-left: 3px solid var(--detail-color, var(--color-accent));
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0 8px 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.note-card-detail:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.note-card-detail-term {
+  color: var(--detail-color, var(--color-accent));
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-card-detail-term::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.note-card-detail-def {
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+  font-family: var(--font-mono);
+}
+
+/* ── Insight ──────────────────────────────────────────────────── */
+.note-card-insight {
+  padding: 16px 24px;
+  background: linear-gradient(135deg, rgba(0, 255, 65, 0.04) 0%, rgba(0, 255, 65, 0.01) 100%);
+  border-top: 1px solid rgba(0, 255, 65, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decoración de comilla grande */
+.note-card-insight::before {
+  content: '"';
+  position: absolute;
+  top: -8px;
+  right: 16px;
+  font-size: 80px;
+  color: var(--color-accent);
+  opacity: 0.06;
+  font-family: Georgia, serif;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.note-card-insight-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.note-card-insight-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.note-card-insight-label::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 1px;
+  background: var(--color-accent);
+  opacity: 0.6;
+}
+
+.note-card-insight-label::after {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 1px;
+  background: var(--color-accent);
+  opacity: 0.6;
+}
+
+.note-card-insight-text {
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+  font-style: italic;
+  font-family: var(--font-mono);
+  padding-left: 12px;
+  border-left: 2px solid rgba(0, 255, 65, 0.25);
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .note-card-summary,
+  .note-card-section,
+  .note-card-insight {
+    padding: 14px 16px;
+  }
+
+  .note-card-point {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .note-card-detail-def {
+    font-size: 12px;
+  }
+}

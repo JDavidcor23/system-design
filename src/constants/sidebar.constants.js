@@ -1,0 +1,4 @@
+export const SIDEBAR_CONSTANTS = {
+  DEFAULT_CHAPTER: 'ch1',
+  MOBILE_BREAKPOINT: 768,
+};

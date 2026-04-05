@@ -1,0 +1,253 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SIDEBAR STYLES — SYSTEM_OS_V4.1
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sidebar {
+  width: var(--sidebar-width);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background: var(--color-bg-sidebar);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* ── Logo / Header ────────────────────────────────────────────── */
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+.sidebar-logo-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sidebar-logo-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--font-mono);
+  text-shadow: 0 0 12px rgba(0, 255, 65, 0.25);
+  line-height: 1.2;
+}
+.sidebar-logo-sub {
+  font-size: 10px;
+  color: var(--color-text-tertiary);
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+/* ── Nav ──────────────────────────────────────────────────────── */
+.sidebar-nav {
+  flex: 1;
+  padding: 14px 10px;
+  overflow-y: auto;
+}
+.sidebar-nav-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 0 8px 8px;
+  font-family: var(--font-mono);
+}
+
+/* ── Chapter ──────────────────────────────────────────────────── */
+.sidebar-chapter {
+  margin-bottom: 2px;
+}
+.sidebar-chapter-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 8px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+  text-align: left;
+}
+.sidebar-chapter-btn:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+.sidebar-chapter-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.sidebar-chapter-num {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.sidebar-chapter-title {
+  flex: 1;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.sidebar-chevron {
+  flex-shrink: 0;
+  opacity: 0.35;
+  color: var(--color-accent);
+  transition: transform 0.2s var(--ease-out);
+}
+.sidebar-chapter-btn.expanded .sidebar-chevron {
+  transform: rotate(180deg);
+  opacity: 0.6;
+}
+
+/* ── Sections ─────────────────────────────────────────────────── */
+.sidebar-sections {
+  padding: 3px 0 3px 6px;
+  animation: slideInLeft 0.2s var(--ease-out);
+}
+.sidebar-section-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 8px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--color-text-tertiary);
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+  text-align: left;
+  border-left: 2px solid transparent;
+  margin-bottom: 1px;
+}
+.sidebar-section-btn:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-secondary);
+}
+.sidebar-section-btn.active {
+  color: #0d0e0f;
+  background: var(--color-accent);
+  border-left: 2px solid var(--color-accent);
+  font-weight: 700;
+}
+.sidebar-section-num {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-accent);
+  opacity: 0.6;
+  font-family: var(--font-mono);
+  min-width: 1.8em;
+}
+.sidebar-section-btn.active .sidebar-section-num {
+  color: #0d0e0f;
+  opacity: 1;
+}
+.sidebar-section-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.sidebar-section-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sidebar-section-badge {
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  padding: 1px 5px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+}
+
+/* ── Footer / Progress ────────────────────────────────────────── */
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--color-border);
+}
+.sidebar-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--color-text-tertiary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sidebar-progress-value {
+  color: var(--color-accent);
+}
+.sidebar-progress-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--color-bg-tertiary);
+  border-radius: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+}
+.sidebar-progress-fill {
+  height: 100%;
+  width: var(--progress-width, 0%);
+  background: var(--color-accent);
+  border-radius: 0;
+  transition: width 0.6s var(--ease-out);
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+}
+
+/* ── Mobile ───────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 99;
+  }
+}
